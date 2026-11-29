@@ -1,0 +1,13 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Public portfolio knowledge is readable by the server SDK only.
+    // Never allow anonymous clients to write knowledge or access private data.
+    match /portfolioKnowledge/{document=**} {
+      allow read, write: if false;
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

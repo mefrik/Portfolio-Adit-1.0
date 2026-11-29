@@ -1,0 +1,16 @@
+node_modules
+dist
+.env
+.firebase
+.firebase/
+functions/node_modules
+.DS_Store
+.env.local  
+.env.*
+!.env.example
+
+
+# Cloudflare Wrangler
+.wrangler/
+.dev.vars
+**/.dev.vars
