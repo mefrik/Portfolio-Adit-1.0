@@ -1,44 +1,71 @@
-import { useRef, useState } from 'react'
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
-import { ArrowUpRight, Bot, Code2, Layers3, ChevronDown, ChevronUp } from 'lucide-react'
-import Reveal from '../components/Reveal'
-import SectionHeading from '../components/SectionHeading'
-import { projects } from '../data/portfolio'
+import { useRef, useState } from "react";
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from "framer-motion";
+import {
+  ArrowUpRight,
+  Bot,
+  Code2,
+  Layers3,
+  ChevronDown,
+  ChevronUp,
+} from "lucide-react";
+import Reveal from "../components/Reveal";
+import SectionHeading from "../components/SectionHeading";
+import { projects } from "../data/portfolio";
 
-const icons = { ai: Bot, web: Code2, portfolio: Layers3 }
+const icons = { ai: Bot, web: Code2, portfolio: Layers3 };
 
+function getDriveImageUrl(url) {
+  if (!url) return "";
+
+  if (url.startsWith("/")) return url;
+
+  const match = url.match(/\/file\/d\/([^/?]+)/) || url.match(/[?&]id=([^&]+)/);
+
+  if (!match) return url;
+
+  return `https://drive.google.com/thumbnail?id=${match[1]}&sz=w1600`;
+}
 
 function ProjectCard({ project, index }) {
-  const ref = useRef(null)
-  const reduce = useReducedMotion()
+  const ref = useRef(null);
+  const reduce = useReducedMotion();
+  const [imageFailed, setImageFailed] = useState(false);
+  const imageUrl = getDriveImageUrl(project.image);
+  const showImage = imageUrl && !imageFailed;
+
   const { scrollYProgress } = useScroll({
     target: ref,
-    offset: ['start end', 'end start']
-  })
+    offset: ["start end", "end start"],
+  });
 
   const rotateX = useTransform(
     scrollYProgress,
-    [0, .5, 1],
-    reduce ? [0, 0, 0] : [5, 0, -3]
-  )
+    [0, 0.5, 1],
+    reduce ? [0, 0, 0] : [5, 0, -3],
+  );
 
   const y = useTransform(
     scrollYProgress,
-    [0, .5, 1],
-    reduce ? [0, 0, 0] : [38, 0, -22]
-  )
+    [0, 0.5, 1],
+    reduce ? [0, 0, 0] : [38, 0, -22],
+  );
 
-  const Icon = icons[project.visual] || Layers3
+  const Icon = icons[project.visual] || Layers3;
 
   return (
     <motion.article
       ref={ref}
-      className={`project-card project-${project.visual} ${project.link ? 'project-clickable' : ''}`}
+      className={`project-card project-${project.visual} ${project.link ? "project-clickable" : ""}`}
       style={{
         rotateX,
         y,
         transformPerspective: 1100,
-        zIndex: 3 - index
+        zIndex: 3 - index,
       }}
     >
       {project.link && (
@@ -51,14 +78,35 @@ function ProjectCard({ project, index }) {
         />
       )}
 
-      <div className="project-visual">
+      <div className={`project-visual ${showImage ? "has-image" : ""}`}>
+        {showImage ? (
+          <img
+            className="project-image"
+            src={imageUrl}
+            alt={`${project.title} screenshot`}
+            loading="lazy"
+            onError={() => setImageFailed(true)}
+          />
+        ) : (
+          <>
+            <div className="visual-grid" />
+            <div className="visual-symbol">
+              <Icon size={60} strokeWidth={1} />
+            </div>
+          </>
+        )}
+
+        <span className="visual-index">{project.number}</span>
+        <span className="visual-type">{project.category}</span>
+      </div>
+      {/* <div className="project-visual">
         <div className="visual-grid" />
         <div className="visual-symbol">
           <Icon size={60} strokeWidth={1} />
         </div>
         <span className="visual-index">{project.number}</span>
         <span className="visual-type">{project.category}</span>
-      </div>
+      </div> */}
 
       <div className="project-content">
         <div>
@@ -69,7 +117,7 @@ function ProjectCard({ project, index }) {
 
         <div className="project-bottom">
           <div className="tag-list">
-            {project.stack.map(t => (
+            {project.stack.map((t) => (
               <span key={t}>{t}</span>
             ))}
           </div>
@@ -79,37 +127,33 @@ function ProjectCard({ project, index }) {
         </div>
       </div>
     </motion.article>
-  )
+  );
 }
 
-
-
 export default function Projects() {
-  const [showAll, setShowAll] = useState(false)
+  const [showAll, setShowAll] = useState(false);
 
-  const visibleProjects = showAll
-    ? projects
-    : projects.slice(0, 3)
+  const visibleProjects = showAll ? projects : projects.slice(0, 3);
 
-  const hasMoreProjects = projects.length > 3
+  const hasMoreProjects = projects.length > 3;
 
   return (
     <section className="section section-wrap projects-section" id="projects">
       <Reveal>
         <SectionHeading
           eyebrow="SELECTED WORK"
-          title={<>A few things <span className="muted">I’m building.</span></>}
+          title={
+            <>
+              A few things <span className="muted">I’m building.</span>
+            </>
+          }
           description="A selection of projects and explorations across business, technology, and automation."
         />
       </Reveal>
 
       <div className="project-stack">
         {visibleProjects.map((p, i) => (
-          <ProjectCard
-            key={p.number}
-            project={p}
-            index={i}
-          />
+          <ProjectCard key={p.number} project={p} index={i} />
         ))}
       </div>
 
@@ -134,6 +178,5 @@ export default function Projects() {
         </div>
       )}
     </section>
-  )
+  );
 }
-
