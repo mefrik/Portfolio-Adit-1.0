@@ -2,6 +2,14 @@
   "projects": {
     "portfolio": "rachmandityaa-6775b"
   },
-  "targets": {},
+  "targets": {
+    "rachmandityaa-6775b": {
+      "hosting": {
+        "portfolio-site": [
+          "rachmandityaa"
+        ]
+      }
+    }
+  },
   "etags": {}
 }

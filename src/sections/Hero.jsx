@@ -1,11 +1,10 @@
-
-import { ArrowDown, ArrowUpRight, MoveUpRight } from 'lucide-react'
-import { motion, useReducedMotion } from 'framer-motion'
-import { profile } from '../data/portfolio'
+import { ArrowDown, ArrowUpRight, MoveUpRight } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
+import { profile } from "../data/portfolio";
 
 export default function Hero() {
-  const reduce = useReducedMotion()
-  const duration = reduce ? 0 : 0.75
+  const reduce = useReducedMotion();
+  const duration = reduce ? 0 : 0.75;
 
   return (
     <section className="hero hero-editorial section-wrap" id="home">
@@ -13,12 +12,16 @@ export default function Hero() {
         className="hero-copy hero-editorial-copy"
         initial={{ opacity: 0, y: reduce ? 0 : 18 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration, ease: 'easeOut' }}
+        transition={{ duration, ease: "easeOut" }}
       >
         {/* <div className="availability">
           <span />
           OPEN TO OPPORTUNITIES
         </div> */}
+
+        <span className="story-chapter-label">
+          CHAPTER 01 — THE INTRODUCTION
+        </span>
 
         <motion.p
           className="hero-kicker hero-name"
@@ -33,7 +36,7 @@ export default function Hero() {
           className="hero-editorial-title"
           initial={{ opacity: 0, y: reduce ? 0 : 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: reduce ? 0 : 0.2, duration, ease: 'easeOut' }}
+          transition={{ delay: reduce ? 0 : 0.2, duration, ease: "easeOut" }}
         >
           <span>Business</span>
           <span>perspective.</span>
@@ -47,8 +50,9 @@ export default function Hero() {
           animate={{ opacity: 1 }}
           transition={{ delay: reduce ? 0 : 0.45, duration }}
         >
-          {profile.role}. I connect business needs, analytical thinking,
-          and technology to create meaningful digital experiences.
+          I bring together business understanding, analytical thinking, and
+          technology to transform complex challenges into clear requirements,
+          practical solutions, and meaningful outcomes.
         </motion.p>
 
         <motion.div
@@ -72,5 +76,5 @@ export default function Hero() {
         <ArrowDown size={15} />
       </a>
     </section>
-  )
+  );
 }

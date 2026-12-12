@@ -1,31 +1,30 @@
 export const resume = {
   summary:
-    "I combine data analysis, AI prompting, and trading strategies to help teams and brands make informed, sustainable decisions.",
+    "Multidisciplinary professional with experience across business analysis, web application development, data analysis, and financial market research. Skilled in translating operational needs into functional workflows, building digital solutions, analyzing performance data, and applying AI and automation tools. Combines business understanding, analytical thinking, and hands-on technical capabilities to support practical, data-informed outcomes.",
 
   experiences: [
-    {
-      role: "Trading Analyst",
-      organization: "Self-Employed",
-      type: "Professional",
-      period: "2016 – Present",
-      description: [
-        "Performing multi-timeframe technical analysis on financial markets.",
-        "Developing and testing trading strategies using Pine Script.",
-        "Creating ideas, indicators, and analyses through TradingView.",
-        "Conducting backtesting, performance evaluation, and documentation.",
-      ],
-    },
     {
       role: "Full Stack Web Developer",
       organization: "Self-Employed",
       type: "Freelance",
       period: "2023 – Present",
       description: [
-        "Developed and maintained custom web applications based on client requirements",
-        "Designed and implemented responsive, user-friendly interfaces",
-        "Built frontend and backend systems using React.js, Node.js, and Express.js",
-        "Integrated Firebase, databases, and third-party APIs",
-        "Managed application development, testing, deployment, and maintenance",
+        "Develop custom web applications based on client requirements and operational needs.",
+        "Build responsive frontend interfaces and backend services using React.js, Node.js, and Express.js.",
+        "Integrate Firebase, databases, and third-party APIs to support application functionality.",
+        "Manage application development, testing, deployment, and maintenance.",
+      ],
+    },
+    {
+      role: "Trading Analyst",
+      organization: "Self-Employed",
+      type: "Professional",
+      period: "2016 – Present",
+      description: [
+        "Perform multi-timeframe technical analysis and financial market research.",
+        "Develop custom indicators and trading strategies using Pine Script and TradingView.",
+        "Conduct strategy backtesting, performance evaluation, and documentation.",
+        "Translate market observations into structured trading ideas and analytical insights.",
       ],
     },
     {
@@ -34,15 +33,12 @@ export const resume = {
       type: "Contract",
       period: "2021 – 2024",
       description: [
-        "Analyzed client business requirements across manufacturing and application development projects, translating business needs into functional requirements and workflows.",
-        "Designed business process flows and application workflows to align system functionality with client operational needs.",
-        "Collaborated with developers to define application specifications, including frontend, backend, server infrastructure, and database requirements.",
-        "Acted as a liaison between clients and development teams, ensuring clear communication and alignment throughout the application development lifecycle.",
-        "Monitored development progress to ensure deliverables met agreed business requirements and project expectations.",
-        "Conducted application testing and validation to verify functionality and ensure solutions addressed client business needs.",
-        "Prepared application documentation and user guides to support knowledge transfer and effective system adoption.",
-        "Coordinated application implementation and provided support during the deployment process.",
-        "Developed KPI dashboards and conducted sales analysis to support business performance monitoring and decision-making.",
+        "Analyzed business requirements across manufacturing and application development projects, translating stakeholder needs into functional requirements and workflows.",
+        "Designed business process flows and application workflows aligned with client operational requirements.",
+        "Collaborated with developers to define application specifications covering frontend, backend, infrastructure, and database requirements.",
+        "Bridged communication between clients and development teams, monitoring project progress and alignment with business objectives.",
+        "Conducted application testing, validation, and documentation to support implementation and system adoption.",
+        "Developed KPI dashboards and performed sales analysis to support business performance monitoring and decision-making.",
       ],
     },
     {
@@ -51,9 +47,9 @@ export const resume = {
       type: "Freelance",
       period: "2020 – 2021",
       description: [
-        "Supporting digitalization, data processing, and report generation.",
-        "Handling administrative needs, hardware, and networking.",
-        "Supporting the development of document management applications for the library.",
+        "Supported digitalization initiatives, data processing, and report generation.",
+        "Handled administrative IT requirements, hardware troubleshooting, and networking support.",
+        "Supported the development of a document management application for library operations.",
       ],
     },
     {
@@ -62,8 +58,8 @@ export const resume = {
       type: "Internship",
       period: "2019 – 2020",
       description: [
-        "Learning the architecture and technology of 5G networks.",
-        "Analyzing radio technology, modulation, beamforming, and network slicing.",
+        "Studied 5G network architecture and fundamental wireless communication technologies.",
+        "Explored radio technology, modulation, beamforming, and network slicing concepts.",
       ],
     },
     {
@@ -72,9 +68,9 @@ export const resume = {
       type: "Internship",
       period: "2018",
       description: [
-        "Performing research on 5G and QPSK modulation.",
-        "Running MATLAB simulations using AWGN and Rayleigh channel models.",
-        "Analyzing simulation results and preparing research reports.",
+        "Conducted research on 5G communication systems and QPSK modulation.",
+        "Performed MATLAB simulations using AWGN and Rayleigh channel models.",
+        "Analyzed simulation results and prepared technical research reports.",
       ],
     },
     {
@@ -82,7 +78,57 @@ export const resume = {
       organization: "Aston Imperium Purwokerto",
       type: "Internship",
       period: "2013 – 2015",
-      description: ["Supporting hotel operations and meeting guest needs."],
+      description: [
+        "Supported hotel operations and provided services to meet guest needs.",
+      ],
+    },
+  ],
+
+  projects: [
+    {
+      name: "Restoku",
+      category: "Restaurant Management System",
+      description:
+        "A restaurant management application connecting menus, orders, payments, staff access, and kitchen workflows.",
+      stack: ["React", "Supabase", "MUI"],
+      status: "Web Project",
+      link: "https://restoku.aditya-portfolio-ai.workers.dev/",
+    },
+    {
+      name: "CuanTracer",
+      category: "Trading Journal & Analytics",
+      description:
+        "A trading journal application designed to document trading activity and review performance.",
+      stack: ["React", "Motion", "Firebase"],
+      status: "Web Project",
+      link: "https://cuantracer.web.app/",
+    },
+    {
+      name: "Techpangan",
+      category: "Shelf-Life Calculator & Tracker",
+      description:
+        "An application for calculating and monitoring food product shelf life and expiration dates.",
+      stack: ["React", "Firebase"],
+      status: "Web Project",
+      link: "https://techpangan.web.app/",
+    },
+    {
+      name: "Kost Putri Hikmah",
+      category: "Business Website",
+      description:
+        "A digital presence for a local accommodation business, presenting property information and inquiry access.",
+      stack: ["React", "Firebase"],
+      status: "Web Project",
+      link: "https://kostputrihikmah.web.app/",
+    },
+    {
+      name: "Local AI Office",
+      category: "AI & Workflow Automation",
+      description:
+        "An experimental local AI workspace combining language models, workflow automation, and structured data services.",
+      stack: ["Ollama", "Docker", "n8n", "PostgreSQL"],
+      status: "In Development",
+      link: null,
     },
   ],
 
@@ -105,15 +151,21 @@ export const resume = {
   ],
 
   skills: {
-    "Business & Data Analysis": [
+    "Business & Operations": [
       "Business Analysis",
       "Requirements Analysis",
+      "Business Process Analysis",
+      "Workflow Design",
+      "KPI Reporting",
+    ],
+    "Data & Analytics": [
       "Excel",
       "Google Sheets",
+      "SQL",
+      "Python",
       "Pandas",
       "NumPy",
       "Matplotlib",
-      "SQL",
     ],
     "Programming & Development": [
       "JavaScript",
@@ -128,9 +180,9 @@ export const resume = {
       "PostgreSQL",
       "SQL Server",
       "Supabase",
+      "Firebase",
       "GCP",
       "AWS",
-      "Firebase",
     ],
     "AI & Automation": ["ChatGPT", "Gemini", "Ollama", "n8n", "Selenium"],
     "Tools & Collaboration": [
@@ -146,7 +198,7 @@ export const resume = {
       "Premiere",
       "CapCut",
     ],
-    Trading: [
+    "Trading & Financial Analysis": [
       "TradingView",
       "Technical Analysis",
       "Fundamental Analysis",

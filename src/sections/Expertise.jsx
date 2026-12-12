@@ -1,38 +1,39 @@
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { ArrowUpRight, X, Check } from "lucide-react";
 
-import { useEffect, useState } from 'react'
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { ArrowUpRight, X, Check } from 'lucide-react'
-
-import Reveal from '../components/Reveal'
-import SectionHeading from '../components/SectionHeading'
-import { capabilities } from '../data/portfolio'
+import Reveal from "../components/Reveal";
+import SectionHeading from "../components/SectionHeading";
+import { capabilities, projects } from "../data/portfolio";
 
 export default function Expertise() {
-  const [activeItem, setActiveItem] = useState(null)
-  const shouldReduceMotion = useReducedMotion()
+  const [activeItem, setActiveItem] = useState(null);
+  const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
-    if (!activeItem) return
+    if (!activeItem) return;
 
     const handleKeyDown = (event) => {
-      if (event.key === 'Escape') {
-        setActiveItem(null)
-      }
-    }
+      if (event.key === "Escape") setActiveItem(null);
+    };
 
-    const previousOverflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    window.addEventListener('keydown', handleKeyDown)
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", handleKeyDown);
 
     return () => {
-      document.body.style.overflow = previousOverflow
-      window.removeEventListener('keydown', handleKeyDown)
-    }
-  }, [activeItem])
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [activeItem]);
 
   const animation = shouldReduceMotion
     ? { duration: 0 }
-    : { duration: 0.3, ease: 'easeOut' }
+    : { duration: 0.3, ease: "easeOut" };
+
+  const relatedProject = activeItem?.details.project
+    ? projects.find((project) => project.title === activeItem.details.project)
+    : null;
 
   return (
     <>
@@ -42,9 +43,16 @@ export default function Expertise() {
       >
         <Reveal>
           <SectionHeading
-            eyebrow="WHAT I DO"
-            title={<>Areas of <span className="muted">focus.</span></>}
-            description="A combination of business understanding, technical curiosity, and practical problem-solving."
+            chapter="03"
+            eyebrow="WHAT I BRING"
+            title={
+              <>
+                Different disciplines.
+                <br />
+                <span className="muted">One connected perspective.</span>
+              </>
+            }
+            description="My experience spans business analysis, data analytics, technology development, AI automation, and financial market research. Different disciplines that help me approach challenges with a broader and more structured perspective."
           />
         </Reveal>
 
@@ -70,10 +78,7 @@ export default function Expertise() {
                   </div>
                 </div>
 
-                <ArrowUpRight
-                  className="capability-arrow"
-                  size={19}
-                />
+                <ArrowUpRight className="capability-arrow" size={19} />
               </button>
             </Reveal>
           ))}
@@ -96,9 +101,7 @@ export default function Expertise() {
               aria-modal="true"
               aria-labelledby="expertise-modal-title"
               initial={
-                shouldReduceMotion
-                  ? false
-                  : { opacity: 0, y: 25, scale: 0.98 }
+                shouldReduceMotion ? false : { opacity: 0, y: 25, scale: 0.98 }
               }
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 15, scale: 0.98 }}
@@ -156,6 +159,17 @@ export default function Expertise() {
                 <div className="expertise-modal-project">
                   <span>RELATED PROJECT</span>
                   <strong>{activeItem.details.project}</strong>
+
+                  {relatedProject?.link && (
+                    <a
+                      href={relatedProject.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-link"
+                    >
+                      Explore project <ArrowUpRight size={15} />
+                    </a>
+                  )}
                 </div>
               )}
 
@@ -171,5 +185,5 @@ export default function Expertise() {
         )}
       </AnimatePresence>
     </>
-  )
+  );
 }

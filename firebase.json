@@ -1,10 +1,23 @@
 {
   "hosting": {
-    "site": "rachmandityaa",
+    "target": "portfolio-site",
     "public": "dist",
     "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
-    "rewrites": [{ "source": "/api/**", "function": { "functionId": "portfolioChat", "region": "asia-southeast1" } }]
+    "rewrites": [
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
+    ]
   },
-  "functions": [{ "source": "functions", "codebase": "default" }],
-  "firestore": { "rules": "firestore.rules", "indexes": "firestore.indexes.json" }
+  "functions": [
+    {
+      "source": "functions",
+      "codebase": "default"
+    }
+  ],
+  "firestore": {
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  }
 }
